@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ========================================
+   BASE
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* ========================================
+   DESIGN SYSTEM
+======================================== */
+
+@layer components {
+
+    /* CONTAINER */
+    .container-custom {
+        @apply max-w-6xl mx-auto px-5 lg:px-6;
+    }
+
+    /* SECTION */
+    .section-padding {
+        @apply py-20 lg:py-24;
+    }
+
+    /* TITLE */
+    .title-section {
+        @apply text-3xl lg:text-5xl font-bold tracking-tight leading-[1.1];
+    }
+
+    /* DESC */
+    .desc-section {
+        @apply mt-5 text-base lg:text-lg leading-relaxed text-gray-600 dark:text-gray-300;
+    }
+
+    /* CARD */
+    .card-modern {
+        @apply bg-white dark:bg-gray-900 rounded-[1.75rem] p-7 shadow-soft;
+    }
+
+    /* BUTTON PRIMARY */
+    .btn-primary {
+        @apply bg-primary hover:bg-blue-900 text-white px-7 py-3.5 rounded-2xl font-semibold transition duration-300;
+    }
+
+    /* BUTTON SECONDARY */
+    .btn-secondary {
+        @apply bg-white dark:bg-gray-800 dark:text-white px-7 py-3.5 rounded-2xl font-semibold shadow-soft hover:scale-[1.01] transition duration-300;
+    }
+
+    /* BADGE */
+    .badge-modern {
+        @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-gray-800 text-sm;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.high-contrast {
+    filter: contrast(1.25);
+}
+
+.grayscale-mode {
+    filter: grayscale(1);
+}
+
+/* ANIMATION BASE */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+
+.hover-lift {
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-6px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease forwards;
+}
